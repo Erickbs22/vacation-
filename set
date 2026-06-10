@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🌴 Nossas Férias - Maceió & Japaratinga</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --sand: #F5E6D3;
+            --ocean: #1B6B93;
+            --ocean-dark: #164863;
+            --ocean-light: #4FC0D0;
+            --sunset: #E57C23;
+            --sunset-light: #F4A261;
+            --coconut: #2D6A4F;
+            --coconut-light: #52B788;
+            --text: #2C3E50;
+            --text-light: #5D6D7E;
+            --white: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--sand);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== SCREEN SYSTEM ===== */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(180deg,
+                    rgba(27, 107, 147, 0.85) 0%,
+                    rgba(79, 192, 208, 0.7) 40%,
+                    rgba(245, 230, 211, 0.9) 100%);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/passeiosemalagoas.com.br/88161744935e52317ce226febe84c105f6fc3b90.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.25;
+            z-index: 0;
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 300;
+            margin-top: 1rem;
+            max-width: 320px;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-dates {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .date-pill {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-hint svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--white);
+            opacity: 0.7;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 3rem 1.5rem;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        /* ===== PROPOSAL ===== */
+        .proposal {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 40px rgba(27, 107, 147, 0.08);
+        }
+
+        .proposal-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .cities-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .city-card {
+            border-radius: 20px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .city-card:active {
+            transform: scale(0.97);
+        }
+
+        .city-card .city-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .city-card .city-content {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+
+        .city-card.maceio {
+            background: linear-gradient(135deg, var(--ocean) 0%, var(--ocean-light) 100%);
+            color: var(--white);
+        }
+
+        .city-card.japaratinga {
+            background: linear-gradient(135deg, var(--coconut) 0%, var(--coconut-light) 100%);
+            color: var(--white);
+        }
+
+        .city-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .city-card .days {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .city-card p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* ===== ITINERARY ===== */
+        .itinerary {
+            background: linear-gradient(180deg, var(--sand) 0%, #E8D5C4 100%);
+            border-radius: 24px;
+            padding: 2rem 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .part-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed rgba(27, 107, 147, 0.2);
+        }
+
+        .part-header .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .part-header.maceio-part .icon {
+            background: linear-gradient(135deg, var(--ocean), var(--ocean-light));
+        }
+
+        .part-header.japa-part .icon {
+            background: linear-gradient(135deg, var(--coconut), var(--coconut-light));
+        }
+
+        .part-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .part-header span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 0.9rem;
+            border-left: 4px solid var(--ocean);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .day-card:active {
+            transform: translateX(4px);
+        }
+
+        .day-card.japa-day {
+            border-left-color: var(--coconut);
+        }
+
+        .day-card .day-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .day-card .day-body {
+            padding: 1rem 1.1rem 1.2rem;
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .day-number {
+            background: var(--ocean);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .day-card.japa-day .day-number {
+            background: var(--coconut);
+        }
+
+        .day-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .day-desc {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .tap-hint {
+            font-size: 0.7rem;
+            color: var(--ocean);
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .day-card.japa-day .tap-hint {
+            color: var(--coconut);
+        }
+
+        /* ===== DETAIL SCREEN ===== */
+        .detail-screen {
+            background: var(--sand);
+            min-height: 100vh;
+        }
+
+        .detail-hero {
+            position: relative;
+            width: 100%;
+            height: 45vh;
+            min-height: 320px;
+            overflow: hidden;
+        }
+
+        .detail-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(transparent, var(--sand));
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: none;
+            color: var(--white);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-btn:active {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .detail-content {
+            padding: 0 1.5rem 2rem;
+            max-width: 480px;
+            margin: 0 auto;
+            margin-top: -2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .detail-badge {
+            display: inline-block;
+            background: var(--ocean);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+        }
+
+        .detail-badge.japa {
+            background: var(--coconut);
+        }
+
+        .detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .detail-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .detail-desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-highlights {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-highlights h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .highlight-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-item .emoji {
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .detail-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .detail-gallery img:first-child {
+            grid-column: span 2;
+            height: 180px;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--ocean) 100%);
+            border-radius: 24px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            position: relative;
+        }
+
+        .option-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option-item:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .option-item.selected {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: var(--sunset-light);
+            box-shadow: 0 0 20px rgba(244, 162, 97, 0.3);
+        }
+
+        .option-item.selected .check-box {
+            background: var(--sunset);
+            border-color: var(--sunset);
+        }
+
+        .option-item.selected .check-box::after {
+            content: '✓';
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .check-box {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hearts {
+            margin-top: 1.5rem;
+            font-size: 1.5rem;
+            letter-spacing: 0.3rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.7;
+                transform: scale(0.95);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+
+    <!-- ==================== MAIN SCREEN ==================== -->
+    <div id="main-screen" class="screen active">
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-badge">✈️ Próximo Destino</div>
+            <h1>
+                Maceió
+                <span style="font-family: 'Playfair Display', serif; font-size: 1.4rem;">&</span>
+                Japaratinga
+                <span>Nossas Férias dos Sonhos</span>
+            </h1>
+            <p class="hero-subtitle">11 dias de sol, mar e momentos inesquecíveis juntos</p>
+            <div class="hero-dates">
+                <div class="date-pill">🏖️ 11 Dias</div>
+                <div class="date-pill">💑 Só Nós Dois</div>
+            </div>
+            <div class="scroll-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- PROPOSTA -->
+        <section>
+            <div class="proposal reveal">
+                <h2 class="section-title">A Proposta</h2>
+                <p class="section-subtitle">O Melhor dos Dois Mundos</p>
+                <p class="proposal-text">
+                    Esqueça a correria de tentar ver tudo em poucos dias. Nossas férias foram divididas estrategicamente
+                    em duas etapas para garantir <strong>conforto absoluto</strong>.
+                </p>
+                <div class="cities-grid">
+                    <div class="city-card maceio" onclick="goToScreen('maceio-screen')">
+                        <img class="city-img"
+                            src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9724e399f9c01754eb3836ac3b0c2a760a4cd456.jpg"
+                            alt="Maceió">
+                        <div class="city-content">
+                            <h3>🏙️ Maceió</h3>
+                            <div class="days">5 Dias</div>
+                            <p>Nossa base para jantares incríveis, caminhadas na orla iluminada e passeios para os
+                                litorais mais famosos.</p>
+                        </div>
+                    </div>
+                    <div class="city-card japaratinga" onclick="goToScreen('japa-screen')">
+                        <img class="city-img"
+                            src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/81de8e4ffb621b3d101d6db1912118a4d313f90e.jpg"
+                            alt="Japaratinga">
+                        <div class="city-content">
+                            <h3>🥥 Japaratinga</h3>
+                            <div class="days">6 Dias</div>
+                            <p>Nosso refúgio particular. Um "Caribe Brasileiro" sem o turismo de massa, com coqueirais
+                                infinitos e sombra fresca.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROTEIRO PARTE 1 -->
+        <section style="padding-top: 0;">
+            <div class="itinerary reveal">
+                <div class="part-header maceio-part">
+                    <div class="icon">🍹</div>
+                    <div>
+                        <h3>Parte 1: Explorando a Capital</h3>
+                        <span>Dias 1 a 5</span>
+                    </div>
+                </div>
+
+                <div class="day-card" onclick="goToScreen('detail-dia2')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/www.praiasdemaceio.com/9be39b2dbd8374f51a1a6b01b4d4702e0443f5d4.jpg"
+                        alt="Praia do Gunga">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 2</span>
+                            <span class="day-title">Praia do Gunga 🚤</span>
+                        </div>
+                        <p class="day-desc">Passeio de lancha com mergulho e vista das falésias coloridas. Pura
+                            adrenalina e beleza!</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card" onclick="goToScreen('detail-dia3')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/www.praiasdemaceio.com/d3775305bed731e9a2c0e7283448a33ebd1bfca4.png"
+                        alt="Pajuçara">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 3</span>
+                            <span class="day-title">Piscinas de Pajuçara ⛵</span>
+                        </div>
+                        <p class="day-desc">Navegação de jangada até as piscinas naturais. Água cristalina e muito
+                            peixinho colorido.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card" onclick="goToScreen('detail-dia4')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/3b6685f3537cc30af9f57c7a73ddce9ef4da490b.jpg"
+                        alt="Hibiscus Beach Club">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 4</span>
+                            <span class="day-title">Dia VIP no Hibiscus 🍹</span>
+                        </div>
+                        <p class="day-desc">Muito conforto, drinks e espreguiçadeiras no beach club da belíssima Praia
+                            de Ipioca.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card" onclick="goToScreen('detail-dia5')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/praiadofrancesal.com.br/df2fc721bba5833769e45df3e910a97466650c5a.jpg"
+                        alt="Praia do Francês">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 5</span>
+                            <span class="day-title">Praia do Francês 🏖️</span>
+                        </div>
+                        <p class="day-desc">Uma escapada até a Praia do Francês ou a deserta Praia de Carro Quebrado. Só
+                            natureza!</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROTEIRO PARTE 2 -->
+        <section style="padding-top: 0;">
+            <div class="itinerary reveal">
+                <div class="part-header japa-part">
+                    <div class="icon">🌅</div>
+                    <div>
+                        <h3>Parte 2: Desacelerando no Paraíso</h3>
+                        <span>Dias 6 a 11</span>
+                    </div>
+                </div>
+
+                <div class="day-card japa-day" onclick="goToScreen('detail-dia6')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/r2.luckreceptivo.com.br/ba452821d2affaafca709c811f69e663f87563e8.jpg"
+                        alt="Japaratinga">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 6</span>
+                            <span class="day-title">Estrada para Japaratinga 🚗</span>
+                        </div>
+                        <p class="day-desc">Pegamos a estrada até Japaratinga. Tarde livre para um passeio de buggy
+                            pelos mirantes.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card japa-day" onclick="goToScreen('detail-dia7')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/07c324b4f9e83ab1d53779dcfb92f7b949613595.jpg"
+                        alt="Piscinas Naturais Japaratinga">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 7</span>
+                            <span class="day-title">Piscinas Naturais 🐠</span>
+                        </div>
+                        <p class="day-desc">Mergulho nas piscinas naturais locais — tão lindas quanto as outras, mas só
+                            para nós dois.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card japa-day" onclick="goToScreen('detail-dia8')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/www.penaestrada.blog.br/3a7f57aa31df4e9ef116fb6305e821125bea7d93.webp"
+                        alt="Maragogi">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 8</span>
+                            <span class="day-title">Maragogi & Caminho de Moisés 🌊</span>
+                        </div>
+                        <p class="day-desc">Um pulinho na vizinha Maragogi para caminhar mar adentro no Caminho de
+                            Moisés.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card japa-day" onclick="goToScreen('detail-dia9')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/passeiosemalagoas.com.br/88161744935e52317ce226febe84c105f6fc3b90.jpg"
+                        alt="Praia do Patacho">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 9</span>
+                            <span class="day-title">Rota dos Milagres ⛴️</span>
+                        </div>
+                        <p class="day-desc">Travessia de balsa pela famosa Rota dos Milagres. Tarde na paradisíaca Praia
+                            do Patacho.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+
+                <div class="day-card japa-day" onclick="goToScreen('detail-dia10')">
+                    <img class="day-img"
+                        src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/d4a71f46386f731f674e187a7f3dfa5c61a25caf.jpg"
+                        alt="Pousada Japaratinga">
+                    <div class="day-body">
+                        <div class="day-header">
+                            <span class="day-number">Dia 10</span>
+                            <span class="day-title">Dia 100% Livre 😌</span>
+                        </div>
+                        <p class="day-desc">Curtir a pousada, pisar na areia e não fazer absolutamente nada. Só existir
+                            juntos.</p>
+                        <div class="tap-hint">👆 Toque para ver mais fotos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section style="padding-top: 0;">
+            <div class="cta-section reveal">
+                <h2>💍 E aí, partiu?</h2>
+                <p>O roteiro dos sonhos está pronto. Agora só falta você dar o "ok" pra gente começar a fazer as malas!
+                </p>
+
+                <div class="options-list">
+                    <div class="option-item" onclick="toggleOption(this)">
+                        <div class="check-box"></div>
+                        <span class="option-text">Roteiro Aprovado! ✅</span>
+                    </div>
+                    <div class="option-item" onclick="toggleOption(this)">
+                        <div class="check-box"></div>
+                        <span class="option-text">Vamos escolher nossa pousada pé na areia! 🏖️</span>
+                    </div>
+                    <div class="option-item" onclick="toggleOption(this)">
+                        <div class="check-box"></div>
+                        <span class="option-text">Já posso começar a contagem regressiva! ⏱️</span>
+                    </div>
+                </div>
+
+                <div class="hearts">💙🌴☀️🥥💙</div>
+            </div>
+        </section>
+
+        <footer>
+            Feito com 💙 para a gente · 2026
+        </footer>
+    </div>
+
+    <!-- ==================== DETAIL SCREENS ==================== -->
+
+    <!-- DIA 2 - PRAIA DO GUNGA -->
+    <div id="detail-dia2" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/www.dicasdeviagem.com/170ae4a3f01382888b8452496d30dde4b1b4b5b7.webp"
+                alt="Praia do Gunga">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge">Dia 2 · Maceió</span>
+            <h2 class="detail-title">Praia do Gunga</h2>
+            <p class="detail-subtitle">Passeio de lancha, falésias coloridas e mergulho</p>
+            <p class="detail-desc">
+                A Praia do Gunga é um dos cartões-postais mais impressionantes de Alagoas. Localizada entre o Rio São
+                Miguel e o mar, suas águas cristalinas contrastam com as falésias de tons alaranjados e vermelhos. O
+                passeio de lancha nos leva por toda a extensão da praia, com paradas para mergulho e fotos nas falésias.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">🚤</span> Passeio de lancha pela costa</div>
+                <div class="highlight-item"><span class="emoji">🏊</span> Mergulho nas águas transparentes</div>
+                <div class="highlight-item"><span class="emoji">📸</span> Fotos nas falésias coloridas</div>
+                <div class="highlight-item"><span class="emoji">🥥</span> Água de coco fresquinha na praia</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.maceiodicas.com.br/c42f20100d7f5cc59c12a63fc6b2e4135f8b2781.jpeg"
+                    alt="Gunga vista aérea">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9724e399f9c01754eb3836ac3b0c2a760a4cd456.jpg"
+                    alt="Gunga praia">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.praiasdemaceio.com/9be39b2dbd8374f51a1a6b01b4d4702e0443f5d4.jpg"
+                    alt="Gunga falésias">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 3 - PAJUÇARA -->
+    <div id="detail-dia3" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/www.maceiodicas.com.br/a65e4c10e92788f4f8623f6b4d068ffc9dd0a549.jpg"
+                alt="Pajuçara">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge">Dia 3 · Maceió</span>
+            <h2 class="detail-title">Piscinas Naturais de Pajuçara</h2>
+            <p class="detail-subtitle">Navegação de jangada até as piscinas naturais</p>
+            <p class="detail-desc">
+                Partimos de jangada tradicional do pier de Pajuçara em direção às famosas piscinas naturais. Formadas
+                por recifes de corais, essas piscinas surgem na maré baixa com águas tão claras que dá pra ver todos os
+                peixinhos coloridos. É um passeio tranquilo, romântico e inesquecível.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">⛵</span> Passeio de jangada tradicional</div>
+                <div class="highlight-item"><span class="emoji">🐠</span> Observação de peixes coloridos</div>
+                <div class="highlight-item"><span class="emoji">🤿</span> Mergulho nas piscinas naturais</div>
+                <div class="highlight-item"><span class="emoji">🦐</span> Tapioca e caldo de sururu na orla</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.praiasdemaceio.com/d3775305bed731e9a2c0e7283448a33ebd1bfca4.png"
+                    alt="Jangadas Pajuçara">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.maceiodicas.com.br/a65e4c10e92788f4f8623f6b4d068ffc9dd0a549.jpg"
+                    alt="Piscinas naturais">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9724e399f9c01754eb3836ac3b0c2a760a4cd456.jpg"
+                    alt="Vista aérea Pajuçara">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 4 - HIBISCUS / IPIOCA -->
+    <div id="detail-dia4" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/5516ec5f32d6af7874c697ed024e097c0a87699a.jpg"
+                alt="Hibiscus Beach Club">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge">Dia 4 · Maceió</span>
+            <h2 class="detail-title">Dia VIP no Hibiscus Beach Club</h2>
+            <p class="detail-subtitle">Praia de Ipioca · Conforto, drinks e espreguiçadeiras</p>
+            <p class="detail-desc">
+                Um dia inteiro dedicado ao luxo e ao descanso no Hibiscus Beach Club, na Praia de Ipioca. Com estrutura
+                completa de restaurante, bar, piscina e espreguiçadeiras na beira do mar, é o dia perfeito para relaxar,
+                tomar drinks tropicais e aproveitar o sol sem pressa.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">🍹</span> Drinks tropicais no beach club</div>
+                <div class="highlight-item"><span class="emoji">🏖️</span> Espreguiçadeiras pé na areia</div>
+                <div class="highlight-item"><span class="emoji">🍤</span> Almoço com frutos do mar frescos</div>
+                <div class="highlight-item"><span class="emoji">🌅</span> Pôr do sol na Praia de Ipioca</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/3b6685f3537cc30af9f57c7a73ddce9ef4da490b.jpg"
+                    alt="Hibiscus estrutura">
+                <img src="https://kimi-web-img.moonshot.cn/img/media-cdn.tripadvisor.com/88086bfe2b706ac2a4f592ba2c8dd3cf5c1eafed.jpg"
+                    alt="Hibiscus praia">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/5516ec5f32d6af7874c697ed024e097c0a87699a.jpg"
+                    alt="Hibiscus deck">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 5 - PRAIA DO FRANCÊS -->
+    <div id="detail-dia5" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/praiadofrancesal.com.br/df2fc721bba5833769e45df3e910a97466650c5a.jpg"
+                alt="Praia do Francês">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge">Dia 5 · Maceió</span>
+            <h2 class="detail-title">Praia do Francês</h2>
+            <p class="detail-subtitle">Escapada até uma das praias mais lindas do litoral sul</p>
+            <p class="detail-desc">
+                A Praia do Francês é famosa por suas águas cristalinas em tons de azul-turquesa e verde-esmeralda. Com
+                ondas perfeitas para surfistas e áreas de mar calmo para banho, é o destino ideal para nosso último dia
+                em Maceió. Se o clima permitir, podemos estender até a deserta Praia de Carro Quebrado.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">🏄</span> Ondas perfeitas para surf</div>
+                <div class="highlight-item"><span class="emoji">🏊</span> Piscinas naturais na maré baixa</div>
+                <div class="highlight-item"><span class="emoji">🦀</span> Caranguejo e peixada na beira da praia</div>
+                <div class="highlight-item"><span class="emoji">🚙</span> Possível esticada até Carro Quebrado</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9724e399f9c01754eb3836ac3b0c2a760a4cd456.jpg"
+                    alt="Francês vista aérea">
+                <img src="https://kimi-web-img.moonshot.cn/img/praiadofrancesal.com.br/df2fc721bba5833769e45df3e910a97466650c5a.jpg"
+                    alt="Francês praia">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.praiasdemaceio.com/9be39b2dbd8374f51a1a6b01b4d4702e0443f5d4.jpg"
+                    alt="Carro Quebrado">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 6 - JAPARATINGA -->
+    <div id="detail-dia6" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/r2.luckreceptivo.com.br/ba452821d2affaafca709c811f69e663f87563e8.jpg"
+                alt="Japaratinga">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge japa">Dia 6 · Japaratinga</span>
+            <h2 class="detail-title">Chegada em Japaratinga</h2>
+            <p class="detail-subtitle">Estrada até o Caribe Brasileiro · Passeio de buggy pelos mirantes</p>
+            <p class="detail-desc">
+                Deixamos Maceió pela manhã e pegamos a estrada costeira em direção ao litoral norte. Japaratinga nos
+                recebe com coqueirais infinitos, praias desertas e uma energia de paz que só o Nordeste tem. À tarde, um
+                passeio de buggy pelos mirantes revela visões de tirar o fôlego do litoral alagoano.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">🚗</span> Estrada costeira até Japaratinga</div>
+                <div class="highlight-item"><span class="emoji">🛺</span> Passeio de buggy pelos mirantes</div>
+                <div class="highlight-item"><span class="emoji">🌴</span> Coqueirais infinitos à beira-mar</div>
+                <div class="highlight-item"><span class="emoji">🏨</span> Check-in na pousada pé na areia</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/passeiosemalagoas.com.br/88161744935e52317ce226febe84c105f6fc3b90.jpg"
+                    alt="Japaratinga praia">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/81de8e4ffb621b3d101d6db1912118a4d313f90e.jpg"
+                    alt="Patacho vista">
+                <img src="https://kimi-web-img.moonshot.cn/img/r2.luckreceptivo.com.br/ba452821d2affaafca709c811f69e663f87563e8.jpg"
+                    alt="Coqueirais">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 7 - PISCINAS NATURAIS JAPARATINGA -->
+    <div id="detail-dia7" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/07c324b4f9e83ab1d53779dcfb92f7b949613595.jpg"
+                alt="Piscinas Naturais Japaratinga">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge japa">Dia 7 · Japaratinga</span>
+            <h2 class="detail-title">Piscinas Naturais de Japaratinga</h2>
+            <p class="detail-subtitle">Mergulho em águas cristalinas — só para nós dois</p>
+            <p class="detail-desc">
+                As piscinas naturais de Japaratinga são um segredo bem guardado do litoral alagoano. Formadas por
+                recifes de corais na maré baixa, elas oferecem a mesma beleza das piscinas de Maragogi, mas com a
+                vantagem de serem muito menos movimentadas. É como ter um pedacinho do paraíso só para nós.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">🤿</span> Mergulho livre nas piscinas</div>
+                <div class="highlight-item"><span class="emoji">🐠</span> Peixes coloridos e corais vivos</div>
+                <div class="highlight-item"><span class="emoji">📸</span> Fotos incríveis na água cristalina</div>
+                <div class="highlight-item"><span class="emoji">🍹</span> Relaxamento total sem multidão</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/07c324b4f9e83ab1d53779dcfb92f7b949613595.jpg"
+                    alt="Piscinas aéreas">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.maremaragogi.com.br/a6d5a72d1c1e579f78782e46b2c9e490eba097c6.png"
+                    alt="Piscinas naturais">
+                <img src="https://kimi-web-img.moonshot.cn/img/passeiosemalagoas.com.br/88161744935e52317ce226febe84c105f6fc3b90.jpg"
+                    alt="Maré baixa">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 8 - MARAGOGI -->
+    <div id="detail-dia8" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/www.penaestrada.blog.br/3a7f57aa31df4e9ef116fb6305e821125bea7d93.webp"
+                alt="Maragogi">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge japa">Dia 8 · Japaratinga</span>
+            <h2 class="detail-title">Maragogi & Caminho de Moisés</h2>
+            <p class="detail-subtitle">Um pulinho na vizinha para caminhar mar adentro</p>
+            <p class="detail-desc">
+                A apenas 20 km de Japaratinga, Maragogi abriga as famosas Galés — piscinas naturais gigantes que se
+                formam a 6 km da costa. O passeio de catamarã até lá já é uma aventura, mas o verdadeiro espetáculo é
+                caminhar pelo "Caminho de Moisés", uma faixa de areia que surge no meio do mar, permitindo que a gente
+                ande cercado de água por todos os lados.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">⛵</span> Passeio de catamarã até as Galés</div>
+                <div class="highlight-item"><span class="emoji">🚶</span> Caminhar no Caminho de Moisés</div>
+                <div class="highlight-item"><span class="emoji">🐢</span> Possível avistamento de tartarugas</div>
+                <div class="highlight-item"><span class="emoji">🦐</span> Almoço de peixe em Maragogi</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.penaestrada.blog.br/3a7f57aa31df4e9ef116fb6305e821125bea7d93.webp"
+                    alt="Galés Maragogi">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/07c324b4f9e83ab1d53779dcfb92f7b949613595.jpg"
+                    alt="Caminho de Moisés">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.maremaragogi.com.br/a6d5a72d1c1e579f78782e46b2c9e490eba097c6.png"
+                    alt="Piscinas Galés">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 9 - ROTA DOS MILAGRES / PATACHO -->
+    <div id="detail-dia9" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/passeiosemalagoas.com.br/88161744935e52317ce226febe84c105f6fc3b90.jpg"
+                alt="Praia do Patacho">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge japa">Dia 9 · Japaratinga</span>
+            <h2 class="detail-title">Rota dos Milagres & Praia do Patacho</h2>
+            <p class="detail-subtitle">Travessia de balsa e tarde na praia mais paradisíaca da região</p>
+            <p class="detail-desc">
+                A Rota Ecológica dos Milagres é um dos trajetos mais bonitos do Nordeste. Cruzamos de balsa o Rio
+                Manguaba e seguimos por uma estrada costeira que passa por praias praticamente desertas. Nosso destino é
+                a Praia do Patacho, considerada uma das mais lindas de Alagoas, com coqueirais tombados, águas mornas e
+                uma paz indescritível.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">⛴️</span> Travessia de balsa pelo rio</div>
+                <div class="highlight-item"><span class="emoji">🛣️</span> Estrada costeira dos Milagres</div>
+                <div class="highlight-item"><span class="emoji">🏖️</span> Tarde na Praia do Patacho</div>
+                <div class="highlight-item"><span class="emoji">🌅</span> Pôr do sol entre os coqueirais</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/81de8e4ffb621b3d101d6db1912118a4d313f90e.jpg"
+                    alt="Patacho vista">
+                <img src="https://kimi-web-img.moonshot.cn/img/r2.luckreceptivo.com.br/ba452821d2affaafca709c811f69e663f87563e8.jpg"
+                    alt="Patacho praia">
+                <img src="https://kimi-web-img.moonshot.cn/img/passeiosemalagoas.com.br/88161744935e52317ce226febe84c105f6fc3b90.jpg"
+                    alt="Rota dos Milagres">
+            </div>
+        </div>
+    </div>
+
+    <!-- DIA 10 - DIA LIVRE -->
+    <div id="detail-dia10" class="screen detail-screen">
+        <div class="detail-hero">
+            <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/d4a71f46386f731f674e187a7f3dfa5c61a25caf.jpg"
+                alt="Pousada Japaratinga">
+            <button class="back-btn" onclick="goToScreen('main-screen')">←</button>
+        </div>
+        <div class="detail-content">
+            <span class="detail-badge japa">Dia 10 · Japaratinga</span>
+            <h2 class="detail-title">Dia 100% Livre</h2>
+            <p class="detail-subtitle">Sem agenda, sem compromisso, sem pressa</p>
+            <p class="detail-desc">
+                Depois de tantos passeios, chegou a hora de simplesmente "ser". Acordar sem despertador, tomar café da
+                manhã sem pressa, escolher entre a piscina da pousada e a água morna do mar, ler um livro na rede, tirar
+                um cochilo à sombra de um coqueiro. É o dia de recarregar as energias para a volta.
+            </p>
+            <div class="detail-highlights">
+                <h4>✨ Destaques do Dia</h4>
+                <div class="highlight-item"><span class="emoji">😴</span> Acordar sem despertador</div>
+                <div class="highlight-item"><span class="emoji">☕</span> Café da manhã sem pressa</div>
+                <div class="highlight-item"><span class="emoji">📖</span> Ler um livro na rede</div>
+                <div class="highlight-item"><span class="emoji">💑</span> Tempo de qualidade só nosso</div>
+            </div>
+            <div class="detail-gallery">
+                <img src="https://kimi-web-img.moonshot.cn/img/cf.bstatic.com/1024098ced1e0ca28c94ad80f9f802e8f44a5441.jpg"
+                    alt="Resort Japaratinga">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/64b1c9426ac9479727f4eb5b1c48374bbc190ad5.jpg"
+                    alt="Pousada vista mar">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/d4a71f46386f731f674e187a7f3dfa5c61a25caf.jpg"
+                    alt="Piscina pousada">
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Screen navigation
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+            if (navigator.vibrate) navigator.vibrate(15);
+        }
+
+        // Toggle options
+        function toggleOption(el) {
+            el.classList.toggle('selected');
+            if (navigator.vibrate) navigator.vibrate(20);
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Swipe back gesture
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        document.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 100) {
+                // Swipe left - could add forward navigation
+            }
+            if (touchEndX - touchStartX > 100) {
+                // Swipe right - go back
+                const activeScreen = document.querySelector('.screen.active');
+                if (activeScreen.id !== 'main-screen') {
+                    goToScreen('main-screen');
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
